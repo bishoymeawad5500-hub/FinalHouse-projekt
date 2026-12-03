@@ -1,116 +1,155 @@
 
-// MOBILE MENU
+// ==================================
+// MOBILMENY
+// ==================================
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
 menuButton.addEventListener("click", () => {
+
   const isOpen = nav.classList.toggle("open");
 
-  menuButton.setAttribute("aria-expanded", String(isOpen));
   menuButton.textContent = isOpen ? "×" : "☰";
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+
 });
 
 nav.querySelectorAll("a").forEach(link => {
+
   link.addEventListener("click", () => {
+
     nav.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
+
     menuButton.textContent = "☰";
+
+    menuButton.setAttribute("aria-expanded", "false");
+
   });
+
 });
 
 
-// IMAGE GALLERY
+// ==================================
+// BILDSPEL
+// ==================================
 
-const items = [...document.querySelectorAll(".gallery-item")];
+const galleryItems = [
+  ...document.querySelectorAll(".gallery-item")
+];
 
 const lightbox = document.querySelector(".lightbox");
 const lightboxImage = lightbox.querySelector("img");
 const caption = lightbox.querySelector(".lightbox-caption");
 
-let current = 0;
+let currentImage = 0;
 
 
-// SHOW IMAGE
+// VISA BILD
 
 function showImage(index) {
-  current = (index + items.length) % items.length;
 
-  const item = items[current];
+  currentImage =
+    (index + galleryItems.length) % galleryItems.length;
+
+  const item = galleryItems[currentImage];
 
   lightboxImage.src = item.dataset.full;
-  lightboxImage.alt = item.querySelector("img").alt;
+
+  lightboxImage.alt =
+    item.querySelector("img").alt;
 
   caption.textContent =
     item.querySelector("b").textContent;
+
 }
 
 
-// OPEN IMAGE
+// ÖPPNA BILD
 
 function openLightbox(index) {
+
   showImage(index);
 
   lightbox.classList.add("open");
+
   lightbox.setAttribute("aria-hidden", "false");
 
   document.body.style.overflow = "hidden";
 
-  lightbox.querySelector(".lightbox-close").focus();
 }
 
 
-// CLOSE IMAGE
+// STÄNG BILD
 
 function closeLightbox() {
+
   lightbox.classList.remove("open");
+
   lightbox.setAttribute("aria-hidden", "true");
 
   document.body.style.overflow = "";
+
 }
 
 
-// CLICK ON GALLERY IMAGES
+// KLICKA PÅ GALLERI
 
-items.forEach((item, index) => {
+galleryItems.forEach((item, index) => {
+
   item.addEventListener("click", () => {
+
     openLightbox(index);
+
   });
+
 });
 
 
-// CLOSE BUTTON
+// STÄNGKNAPP
 
 lightbox.querySelector(".lightbox-close")
   .addEventListener("click", closeLightbox);
 
 
-// PREVIOUS IMAGE
+// FÖREGÅENDE BILD
 
 lightbox.querySelector(".lightbox-prev")
   .addEventListener("click", () => {
-    showImage(current - 1);
+
+    showImage(currentImage - 1);
+
   });
 
 
-// NEXT IMAGE
+// NÄSTA BILD
 
 lightbox.querySelector(".lightbox-next")
   .addEventListener("click", () => {
-    showImage(current + 1);
+
+    showImage(currentImage + 1);
+
   });
 
 
-// CLICK OUTSIDE IMAGE TO CLOSE
+// KLICKA UTANFÖR BILDEN
 
 lightbox.addEventListener("click", event => {
+
   if (event.target === lightbox) {
+
     closeLightbox();
+
   }
+
 });
 
 
-// KEYBOARD CONTROLS
+// TANGENTBORD
 
 document.addEventListener("keydown", event => {
 
@@ -123,11 +162,38 @@ document.addEventListener("keydown", event => {
   }
 
   if (event.key === "ArrowLeft") {
-    showImage(current - 1);
+    showImage(currentImage - 1);
   }
 
   if (event.key === "ArrowRight") {
-    showImage(current + 1);
+    showImage(currentImage + 1);
   }
+
+});
+
+
+// ==================================
+// SMOOTH SCROLL
+// ==================================
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+  link.addEventListener("click", event => {
+
+    const target = document.querySelector(
+      link.getAttribute("href")
+    );
+
+    if (target) {
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth"
+      });
+
+    }
+
+  });
 
 });
